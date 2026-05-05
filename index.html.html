@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danish Afroz — AI Trainer & Content Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #faf7f2;
+    --accent: #b5451b;
+    --gold: #c9943a;
+    --muted: #6b6259;
+    --border: #e2dbd2;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 3rem 6rem 4rem;
+    border-right: 0.5px solid var(--border);
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 900; line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--muted); max-width: 440px; margin-bottom: 2.5rem; line-height: 1.8;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: var(--accent);
+    color: #fff; text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: #8f3515; transform: translateY(-2px); }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 3rem;
+    background: var(--ink);
+    position: relative; overflow: hidden;
+  }
+  .hero-right::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem; font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    position: absolute; top: -3rem; left: -2rem; line-height: 1;
+    user-select: none;
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .stat-box {
+    padding: 2rem 1.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    transition: background 0.2s;
+  }
+  .stat-box:hover { background: rgba(255,255,255,0.07); }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700;
+    color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-top: 0.5rem; display: block;
+  }
+  .award-banner {
+    margin-top: 2px;
+    background: rgba(201,148,58,0.12);
+    border: 0.5px solid rgba(201,148,58,0.3);
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .award-icon { font-size: 1.5rem; }
+  .award-text { font-size: 0.82rem; color: rgba(255,255,255,0.75); line-height: 1.5; }
+  .award-text strong { color: var(--gold); font-weight: 500; display: block; }
+
+  /* SECTION */
+  section { padding: 6rem 4rem; }
+  .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 3rem; }
+  .section-number { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--border); line-height: 1; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
+
+  /* EXPERIENCE */
+  .exp-section { background: var(--card); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+  .exp-grid { display: grid; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 0; border-bottom: 0.5px solid var(--border);
+    transition: background 0.2s;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-item:hover { background: var(--paper); }
+  .exp-meta {
+    padding: 2rem;
+    border-right: 0.5px solid var(--border);
+  }
+  .exp-date { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; }
+  .exp-company { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-top: 0.4rem; color: var(--ink); display: block; }
+  .exp-location { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; display: block; }
+  .exp-content { padding: 2rem; }
+  .exp-role { font-weight: 500; font-size: 1rem; color: var(--accent); margin-bottom: 0.8rem; display: block; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.9rem; color: var(--muted); padding: 0.25rem 0;
+    padding-left: 1rem; position: relative; line-height: 1.6;
+  }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  /* SKILLS */
+  .skills-section { background: var(--paper); }
+  .skills-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .skill-col {
+    padding: 2rem 1.5rem;
+    background: var(--card);
+    border: 0.5px solid var(--border);
+  }
+  .skill-col-title {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.2rem; display: block;
+  }
+  .skill-tags { display: flex; flex-direction: column; gap: 0.5rem; }
+  .skill-tag {
+    font-size: 0.85rem; color: var(--ink);
+    padding: 0.35rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .skill-tag:last-child { border-bottom: none; }
+
+  /* LANGUAGES */
+  .lang-section { background: var(--ink); color: #fff; }
+  .lang-section .section-number { color: rgba(255,255,255,0.08); }
+  .lang-section .section-title { color: #fff; }
+  .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.1); }
+  .lang-card {
+    background: var(--ink); padding: 3rem 2rem;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .lang-card:hover { background: rgba(255,255,255,0.05); }
+  .lang-name { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); display: block; }
+  .lang-level {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-top: 0.5rem; display: block;
+  }
+  .lang-bar-wrap { width: 80%; margin: 1rem auto 0; height: 2px; background: rgba(255,255,255,0.1); }
+  .lang-bar { height: 100%; background: var(--gold); }
+
+  /* CONTACT */
+  .contact-section { background: var(--paper); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-text { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; line-height: 1.3; margin-bottom: 1.5rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--ink);
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); background: var(--paper); }
+  .contact-link-icon { font-size: 1.2rem; width: 32px; text-align: center; }
+  .contact-link-label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; }
+  .contact-link-val { font-size: 0.9rem; font-weight: 500; color: var(--ink); display: block; margin-top: 0.1rem; }
+
+  .edu-card {
+    padding: 2rem; background: var(--card);
+    border: 0.5px solid var(--border);
+    margin-top: 1.5rem;
+  }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+  .edu-school { color: var(--muted); font-size: 0.88rem; margin-top: 0.3rem; }
+  .edu-year { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-top: 0.3rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.4);
+    text-align: center; padding: 2rem;
+    font-size: 0.78rem; letter-spacing: 0.08em;
+  }
+
+  /* ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.6s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 2rem 2rem; border-right: none; border-bottom: 0.5px solid var(--border); }
+    .hero-right { padding: 3rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-meta { border-right: none; border-bottom: 0.5px solid var(--border); padding: 1.5rem 1.5rem 1rem; }
+    .exp-content { padding: 1rem 1.5rem 1.5rem; }
+    .skills-cols { grid-template-columns: 1fr 1fr; }
+    .lang-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Danish Afroz</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <span class="hero-tag">AI Trainer &amp; Content Specialist</span>
+    <h1 class="hero-name">Danish<br><span>Afroz</span></h1>
+    <p class="hero-desc">8+ years of expertise in AI data quality, multilingual content moderation (Urdu/Hindi/English), LLM evaluation, and digital media production.</p>
+    <a href="mailto:afroz.syed111@gmail.com" class="hero-cta">Get in Touch</a>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-box">
+        <span class="stat-number">8+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Languages</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">6</span>
+        <span class="stat-label">Companies</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">#1</span>
+        <span class="stat-label">Urdu Team Score</span>
+      </div>
+    </div>
+    <div class="award-banner">
+      <span class="award-icon">🏆</span>
+      <div class="award-text">
+        <strong>40 Under 40 Award — Exchange4media, 2024</strong>
+        Recognised for excellence in Urdu journalism
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-section">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Dec 2025 – Present</span>
+        <span class="exp-company">Outlier</span>
+        <span class="exp-location">Remote</span>
+      </div>
+      <div class="exp-content">
+        <span class="exp-role">Freelance AI Trainer</span>
+        <ul class="exp-bullets">
+          <li>Evaluated and rated AI-generated responses for accuracy, relevance, and safety</li>
+          <li>Provided structured feedback and annotations to improve model performance</li>
+          <li>Ensured compliance with AI content guidelines and quality benchmarks</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Oct 2024 – Oct 2025</span>
+        <span class="exp-company">Tech Mahindra</span>
+        <span class="exp-location">Hyderabad, India</span>
+      </div>
+      <div class="exp-content">
+        <span class="exp-role">Content Moderator — Gemini (AI) Project</span>
+        <ul class="exp-bullets">
+          <li>Moderated Urdu and Hindi content for Google's AI-powered Gemini project</li>
+          <li>Led the Urdu moderation team — achieved highest performance score among all language teams</li>
+          <li>Participated in prompt evaluation and provided feedback to improve AI content generation</li>
+          <li>Contributed to process improvements that increased efficiency and content quality</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Dec 2022 – Oct 2024</span>
+        <span class="exp-company">The Live TV</span>
+        <span class="exp-location">Remote, India</span>
+      </div>
+      <div class="exp-content">
+        <span class="exp-role">Output Head</span>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end news content production and publishing</li>
+          <li>Led editorial team — optimised headlines, thumbnails, and scripts</li>
+          <li>Ensured content accuracy and improved engagement metrics</li>
+          <li>Coordinated with anchors and production teams</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Mar 2021 – Dec 2022</span>
+        <span class="exp-company">NEWJ</span>
+        <span class="exp-location">Mumbai, India</span>
+      </div>
+      <div class="exp-content">
+        <span class="exp-role">Team Lead &amp; Reporter</span>
+        <ul class="exp-bullets">
+          <li>Promoted from Reporter to Team Lead</li>
+          <li>Managed Urdu content teams (writers + moderators)</li>
+          <li>Worked on UI moderation and content strategy for PIE application</li>
+          <li>Improved workflow efficiency and content consistency</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Sep 2018 – Feb 2021</span>
+        <span class="exp-company">ETV Bharat</span>
+        <span class="exp-location">Hyderabad, India</span>
+      </div>
+      <div class="exp-content">
+        <span class="exp-role">Senior Content Editor &amp; Anchor</span>
+        <ul class="exp-bullets">
+          <li>Scripted and anchored news bulletins and special segments</li>
+          <li>Produced voice-over content and handled CMS publishing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Sep 2017 – May 2018</span>
+        <span class="exp-company">HNews</span>
+        <span class="exp-location">Kochi, India</span>
+      </div>
+      <div class="exp-content">
+        <span class="exp-role">Anchor</span>
+        <ul class="exp-bullets">
+          <li>Conducted interviews and managed news production workflows</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-date">Jul 2016 – Aug 2017</span>
+        <span class="exp-company">News18</span>
+        <span class="exp-location">Kochi, India</span>
+      </div>
+      <div class="exp-content">
+        <span class="exp-role">Copy Editor</span>
+        <ul class="exp-bullets">
+          <li>Edited Urdu content and created scripted reports</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Core Competencies</h2>
+  </div>
+  <div class="skills-cols">
+    <div class="skill-col">
+      <span class="skill-col-title">AI &amp; Data</span>
+      <div class="skill-tags">
+        <span class="skill-tag">LLM Evaluation</span>
+        <span class="skill-tag">Prompt Rating</span>
+        <span class="skill-tag">AI Data QA</span>
+        <span class="skill-tag">Content Annotation</span>
+        <span class="skill-tag">AI Text Evaluation Tools</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <span class="skill-col-title">Media &amp; Editorial</span>
+      <div class="skill-tags">
+        <span class="skill-tag">Content Moderation</span>
+        <span class="skill-tag">Urdu Journalism</span>
+        <span class="skill-tag">Anchoring</span>
+        <span class="skill-tag">Scripting &amp; Voice-over</span>
+        <span class="skill-tag">News Production</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <span class="skill-col-title">Technical</span>
+      <div class="skill-tags">
+        <span class="skill-tag">CMS Platforms</span>
+        <span class="skill-tag">Google Workspace</span>
+        <span class="skill-tag">MS Office Suite</span>
+        <span class="skill-tag">SEO &amp; Google Ads</span>
+        <span class="skill-tag">Canva / Adobe / Edius</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <span class="skill-col-title">Soft Skills</span>
+      <div class="skill-tags">
+        <span class="skill-tag">Team Leadership</span>
+        <span class="skill-tag">Collaboration</span>
+        <span class="skill-tag">Adaptability</span>
+        <span class="skill-tag">Time Management</span>
+        <span class="skill-tag">Active Learning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="lang-section">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Languages</h2>
+  </div>
+  <div class="lang-grid">
+    <div class="lang-card">
+      <span class="lang-name">Urdu</span>
+      <span class="lang-level">Strong Command</span>
+      <div class="lang-bar-wrap"><div class="lang-bar" style="width:95%"></div></div>
+    </div>
+    <div class="lang-card">
+      <span class="lang-name">Hindi</span>
+      <span class="lang-level">Strong Command</span>
+      <div class="lang-bar-wrap"><div class="lang-bar" style="width:95%"></div></div>
+    </div>
+    <div class="lang-card">
+      <span class="lang-name">English</span>
+      <span class="lang-level">Intermediate</span>
+      <div class="lang-bar-wrap"><div class="lang-bar" style="width:65%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Get in Touch</h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-text">Open to AI training, content moderation & editorial roles.</p>
+      <div class="contact-links">
+        <a href="mailto:afroz.syed111@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉</span>
+          <div>
+            <span class="contact-link-label">Email</span>
+            <span class="contact-link-val">afroz.syed111@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+918074211078" class="contact-link">
+          <span class="contact-link-icon">☎</span>
+          <div>
+            <span class="contact-link-label">Phone</span>
+            <span class="contact-link-val">+91 8074211078</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/danish-afroz-98a822107" target="_blank" class="contact-link">
+          <span class="contact-link-icon">in</span>
+          <div>
+            <span class="contact-link-label">LinkedIn</span>
+            <span class="contact-link-val">linkedin.com/in/danish-afroz-98a822107</span>
+          </div>
+        </a>
+        <a class="contact-link" style="cursor:default">
+          <span class="contact-link-icon">📍</span>
+          <div>
+            <span class="contact-link-label">Location</span>
+            <span class="contact-link-val">Hyderabad, India</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;">Education</p>
+      <div class="edu-card">
+        <p class="edu-degree">B.A. in Urdu (Hons)</p>
+        <p class="edu-school">Veer Kunwar Singh University</p>
+        <p class="edu-year">2019 – 2022 &nbsp;·&nbsp; 62%</p>
+      </div>
+      <div class="edu-card" style="margin-top:0.75rem">
+        <p class="edu-degree">12th Grade — Arts</p>
+        <p class="edu-school">Mirza Galib College</p>
+        <p class="edu-year">2012 – 2013</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Danish Afroz &nbsp;·&nbsp; Hyderabad, India</p>
+</footer>
+
+</body>
+</html>
